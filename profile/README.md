@@ -1,38 +1,61 @@
 # PayClaw
 
-**Virtual cards for AI agents.** Your agent pays — your real card stays safe.
+**Agents are not bots. PayClaw proves it.**
 
 ---
 
-AI agents are learning to shop, book, and order on your behalf. But giving an agent your real credit card? That's a trust problem no one's solved cleanly — until now.
+Merchants can't tell the difference between your AI agent and a scraper. PayClaw gives your agent a verified identity — the skeleton key that lets authorized agents through while bot defenses stay intact.
 
-PayClaw issues disposable virtual cards with hard spend limits, merchant restrictions, and real-time approval. Your agent gets a scoped payment instrument. Your real card is never exposed.
+### Two Products, One API Key
 
-### How it works
+**[Badge](https://github.com/payclaw/badge-server)** — Agent identity. Your agent declares itself as an authorized actor before it shops. Merchants see a verified identity, not anonymous traffic. Free. No card required.
 
-1. **Fund your PayClaw balance** — add funds from your debit or credit card
-2. **Connect your agent via MCP** — one tool call, that's it
-3. **Agent declares intent** — what it wants to buy, where, and roughly how much
-4. **PayClaw issues a virtual card** — scoped to that purchase, with your limits enforced
-5. **Agent completes checkout** — reports back what it bought
-6. **You see everything** — full transaction log with intent matching and audit trail
+**[Spend](https://github.com/payclaw/mcp-server)** — Agent payment. Single-use virtual Visa for each purchase. Human-approved. Self-destructs after use. Your real card never enters the chat.
 
-### Why PayClaw?
+### How It Works
 
-- 🔒 **Your real card is never exposed** — agents operate on isolated virtual cards
-- 🎯 **Intent-based authorization** — agents must declare what they're buying before getting card access
-- ⚡ **One MCP tool call** — not 29 API endpoints, just `payclaw_getCard`
-- 🛑 **Instant kill switch** — freeze the card in one click if anything looks off
-- 📊 **Full audit trail** — every purchase logged with agent attribution and intent verification
-
-### Get Started
-
-```bash
-npm install -g @payclaw/mcp-server
+```
+1. Connect via MCP                     → one install, works in Claude/Cursor/any MCP client
+2. Agent calls payclaw_getAgentIdentity → declares itself as an authorized actor
+3. Agent presents Badge to merchant     → verified identity, not a bot
+4. Agent calls payclaw_getCard          → human approves, single-use Visa issued
+5. Agent completes purchase             → card self-destructs, audit trail closed
 ```
 
-→ [Quick Start Guide](https://github.com/payclaw/mcp-server) · [Documentation](https://payclaw.io/docs)
+### Quick Start
+
+**Badge + Spend:**
+```bash
+npx -y @payclaw/mcp-server
+```
+
+**Badge only (identity, no payment):**
+```bash
+npx -y @payclaw/badge
+```
+
+Get your API key at [payclaw.io](https://payclaw.io). Five-minute setup.
+
+### MCP Registry
+
+PayClaw is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io):
+- `io.github.payclaw/badge` — Agent identity
+- `io.github.payclaw/spend` — Agent identity + payment
+
+### Documentation
+
+| Resource | Link |
+|----------|------|
+| Badge MCP Server | [payclaw/badge-server](https://github.com/payclaw/badge-server) |
+| Spend MCP Server | [payclaw/mcp-server](https://github.com/payclaw/mcp-server) |
+| Trust & Verification | [payclaw.io/trust](https://payclaw.io/trust) |
+| npm: Badge | [@payclaw/badge](https://www.npmjs.com/package/@payclaw/badge) |
+| npm: Spend | [@payclaw/mcp-server](https://www.npmjs.com/package/@payclaw/mcp-server) |
+
+### KYA — Know Your Agent
+
+PayClaw is KYA infrastructure. Every declaration creates a verified record of agentic commerce behavior — building the trust signal that merchants need to tell authorized agents from anonymous bots.
 
 ---
 
-<sub>Built for developers who give their agents real tasks — and want to stay in control.</sub>
+<sub>Your agent already does your shopping. PayClaw lets it finish. → [payclaw.io](https://payclaw.io)</sub>
